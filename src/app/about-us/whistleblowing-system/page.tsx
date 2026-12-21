@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ShieldAlert, Lock, CheckCircle2, Send, Upload, Mail } from "lucide-react";
+import { ShieldAlert, Lock, CheckCircle2, Send, Upload } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import PageHero from "@/components/PageHero";
 
@@ -30,27 +30,18 @@ export default function WhistleblowingPage() {
 
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <Lock className="w-6 h-6 text-[#294295] shrink-0 mt-0.5" />
-              <div className="text-sm text-gray-700 leading-relaxed space-y-1">
-                <p className="font-bold text-[#1b2d6b]">
-                  {lang === "id" ? "Jaminan Kerahasiaan Pelapor" : "Whistleblower Confidentiality Guarantee"}
-                </p>
-                <p>
-                  {lang === "id"
-                    ? "Identitas pelapor dilindungi sepenuhnya dan laporan ditangani secara independen oleh unit kepatuhan."
-                    : "Reporter identity is strictly protected and every report is reviewed independently by the compliance unit."}
-                </p>
-              </div>
+          <div className="bg-white rounded-xl border border-gray-200 p-6 flex items-start gap-3.5">
+            <Lock className="w-6 h-6 text-[#294295] shrink-0 mt-0.5" />
+            <div className="text-sm text-gray-700 leading-relaxed space-y-1">
+              <p className="font-bold text-[#1b2d6b]">
+                {lang === "id" ? "Jaminan Kerahasiaan Pelapor" : "Whistleblower Confidentiality Guarantee"}
+              </p>
+              <p>
+                {lang === "id"
+                  ? "Identitas pelapor dilindungi sepenuhnya dan laporan ditangani secara independen oleh unit kepatuhan."
+                  : "Reporter identity is strictly protected and every report is reviewed independently by the compliance unit."}
+              </p>
             </div>
-            <a
-              href="mailto:lapor@caturelang.co.id"
-              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-bold text-[#294295] hover:underline"
-            >
-              <Mail className="w-4 h-4" />
-              <span>lapor@caturelang.co.id</span>
-            </a>
           </div>
 
           <div className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm">
@@ -208,7 +199,7 @@ export default function WhistleblowingPage() {
 
                 <button
                   type="submit"
-                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#294295] hover:bg-[#1b2d6b] text-white font-bold text-sm cursor-pointer"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#294295] hover:bg-[#1b2d6b] text-white font-bold text-sm cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{lang === "id" ? "Kirim" : "Submit"}</span>
