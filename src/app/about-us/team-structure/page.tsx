@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Users, ShieldCheck, CalendarCheck2 } from "lucide-react";
+import { Users, CalendarCheck2 } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import PageHero from "@/components/PageHero";
 import { LEADERSHIP, ORG_STRUCTURE } from "@/data/content";
@@ -122,15 +122,6 @@ export default function TeamStructurePage() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="mt-8 pt-5 border-t border-gray-200 flex items-center justify-center gap-2 text-xs text-gray-600 text-center">
-              <ShieldCheck className="w-4 h-4 text-[#294295] shrink-0" />
-              <span>
-                {lang === "en"
-                  ? "Functional roles below Director level are kept privacy-safe while remaining 100% readable by mobile users and search engines."
-                  : "Peran fungsional di bawah level Direksi dijaga privasinya namun tetap 100% terbaca oleh pengguna mobile dan mesin pencari."}
-              </span>
             </div>
           </div>
         </div>
