@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS, JOB_OPENINGS } from "@/data/content";
+import { BLOG_POSTS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://caturelang.com";
@@ -43,5 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...careerRoutes];
+  const blogRoutes = BLOG_POSTS.map((b) => ({
+    url: `${baseUrl}/blog/${b.slug}`,
+    lastModified: new Date(b.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...careerRoutes, ...blogRoutes];
 }
