@@ -117,7 +117,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <LangToggle />
             <Link
-              href="/download-company-profile"
+              href="/contact-us?topic=company-profile"
               className="inline-flex items-center gap-1.5 font-semibold text-[#294295] hover:underline"
             >
               <Download className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export default function Navbar() {
             ))}
             <div className="pt-3 border-t border-white/15 flex flex-col gap-2">
               <Link
-                href="/download-company-profile"
+                href="/contact-us?topic=company-profile"
                 onClick={() => setMobileOpen(false)}
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md border border-white/30 text-white text-sm font-semibold hover:bg-white/10"
               >

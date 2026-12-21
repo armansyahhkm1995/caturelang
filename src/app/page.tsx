@@ -148,7 +148,7 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/download-company-profile"
+                href="/contact-us?topic=company-profile"
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm transition-colors"
               >
                 <Download className="w-4 h-4" />
@@ -246,24 +246,15 @@ export default function HomePage() {
       {/* 4. BRIDGING & SOLUTIONS — Smooth bridge from problem framing into CEP's 4 pillars */}
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#294295]">
-                {lang === "en" ? "Our Integrated Approach" : "Pendekatan Terintegrasi Kami"}
-              </span>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#1b2d6b]">
-                {lang === "en"
-                  ? "One Accountable Partner From Engineering to Maintenance"
-                  : "Satu Mitra Terintegrasi dari Tahap Engineering hingga Pemeliharaan"}
-              </h2>
-            </div>
-            <Link
-              href="/services/epc"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#294295] hover:underline shrink-0"
-            >
-              <span>{lang === "en" ? "Explore EPC Capabilities" : "Lihat Kapabilitas EPC"}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#294295]">
+              {lang === "en" ? "Our Integrated Approach" : "Pendekatan Terintegrasi Kami"}
+            </span>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#1b2d6b]">
+              {lang === "en"
+                ? "One Accountable Partner From Engineering to Maintenance"
+                : "Satu Mitra Terintegrasi dari Tahap Engineering hingga Pemeliharaan"}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

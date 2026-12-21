@@ -2,8 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ShieldCheck, Target, Compass, ArrowRight } from "lucide-react";
+import { ShieldCheck, Target, Compass } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import PageHero from "@/components/PageHero";
 import { CERTIFICATIONS } from "@/data/content";
@@ -81,23 +80,14 @@ export default function CompanyOverviewPage() {
 
       <section className="py-14 bg-[#f8fafc] border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#294295]">
-                <ShieldCheck className="w-4 h-4" />
-                {lang === "id" ? "Sertifikasi & Kepatuhan" : "Certifications & Compliance"}
-              </span>
-              <h2 className="text-2xl font-bold text-[#1b2d6b] mt-1">
-                {lang === "id" ? "Standar Internasional Terverifikasi" : "Verified International Standards"}
-              </h2>
-            </div>
-            <Link
-              href="/download-company-profile"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#294295] hover:underline"
-            >
-              <span>{lang === "id" ? "Unduh Profil Perusahaan" : "Download Company Profile"}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          <div className="mb-8">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#294295]">
+              <ShieldCheck className="w-4 h-4" />
+              {lang === "id" ? "Sertifikasi & Kepatuhan" : "Certifications & Compliance"}
+            </span>
+            <h2 className="text-2xl font-bold text-[#1b2d6b] mt-1">
+              {lang === "id" ? "Standar Internasional Terverifikasi" : "Verified International Standards"}
+            </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {CERTIFICATIONS.map((c) => (

@@ -164,7 +164,7 @@ export default function Footer() {
             </li>
             <li className="pt-1">
               <Link
-                href="/download-company-profile"
+                href="/contact-us?topic=company-profile"
                 className="inline-flex items-center gap-1.5 text-blue-200 hover:text-white font-semibold hover:underline"
               >
                 <Download className="w-3.5 h-3.5" />

@@ -191,12 +191,13 @@ export default function ContactUsPage() {
       />
 
       <section className="py-14 bg-[#f8fafc]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5 space-y-5">
-            <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm space-y-5">
-              <h2 className="text-xl font-bold text-[#1b2d6b]">
-                {lang === "id" ? "Kontak Resmi Perusahaan" : "Direct Corporate Contacts"}
-              </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-stretch">
+          <div className="lg:col-span-5">
+            <div className="h-full bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+              <div className="space-y-5">
+                <h2 className="text-xl font-bold text-[#1b2d6b]">
+                  {lang === "id" ? "Kontak Resmi Perusahaan" : "Direct Corporate Contacts"}
+                </h2>
 
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#294295] flex items-center justify-center shrink-0">
@@ -249,6 +250,8 @@ export default function ContactUsPage() {
                 </div>
               </div>
 
+              </div>
+
               <div className="flex items-start gap-3 pt-4 border-t border-gray-100">
                 <Clock className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <p className="text-xs text-gray-600 leading-relaxed">
@@ -261,7 +264,7 @@ export default function ContactUsPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+            <div className="h-full bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm">
               <Suspense fallback={<div className="py-8 text-sm text-gray-500">Loading form...</div>}>
                 <ContactFormInner />
               </Suspense>
