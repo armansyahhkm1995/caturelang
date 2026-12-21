@@ -2,22 +2,19 @@
 
 import React from "react";
 import { useLang } from "@/lib/i18n";
+import PageHero from "@/components/PageHero";
 
 export default function TermsOfServicePage() {
   const { lang } = useLang();
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-2">
-            {lang === "id" ? "Beranda • Ketentuan Layanan" : "Home • Terms of Service"}
-          </p>
-          <h1 className="text-3xl font-extrabold">
-            {lang === "id" ? "Ketentuan Layanan" : "Terms of Service"}
-          </h1>
-        </div>
-      </section>
+      <PageHero
+        image="/images/banners/banner1.webp"
+        imageAlt={lang === "id" ? "Ketentuan Layanan PT Catur Elang Perkasa" : "Terms of Service PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Ketentuan Layanan" : "Home • Terms of Service"}
+        title={lang === "id" ? "Ketentuan Layanan" : "Terms of Service"}
+      />
       <section className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 text-sm text-gray-700 leading-relaxed">
           <p>

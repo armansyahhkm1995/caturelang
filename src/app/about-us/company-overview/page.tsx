@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Target, Compass, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 import { CERTIFICATIONS } from "@/data/content";
 
 export default function CompanyOverviewPage() {
@@ -13,22 +13,21 @@ export default function CompanyOverviewPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Tentang Kami • Ikhtisar Perusahaan" : "Home • About Us • Company Overview"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Ikhtisar Perusahaan" : "Company Overview"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Berdiri sejak tahun 1994, PT Catur Elang Perkasa berkembang menjadi mitra nasional terpercaya di sektor EPC, konstruksi, operasi & pemeliharaan, serta energi."
-              : "Established in 1994, PT Catur Elang Perkasa has grown into a trusted national partner across EPC, construction, O&M, and energy sectors."}
-          </p>
-        </div>
-      </section>
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner-company-overview.webp"
+        imageAlt={lang === "id" ? "Ikhtisar Perusahaan PT Catur Elang Perkasa" : "Company Overview PT Catur Elang Perkasa"}
+        breadcrumb={
+          lang === "id"
+            ? "Beranda • Tentang Kami • Ikhtisar Perusahaan"
+            : "Home • About Us • Company Overview"
+        }
+        title={lang === "id" ? "Ikhtisar Perusahaan" : "Company Overview"}
+        subtitle={
+          lang === "id"
+            ? "Berdiri sejak tahun 1994, PT Catur Elang Perkasa berkembang menjadi mitra nasional terpercaya di sektor EPC, konstruksi, operasi & pemeliharaan, serta energi."
+            : "Established in 1994, PT Catur Elang Perkasa has grown into a trusted national partner across EPC, construction, O&M, and energy sectors."
+        }
+      />
 
       <section className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { Briefcase, MapPin, Clock, ExternalLink, ArrowRight } from "lucide-react";
+import { Briefcase, MapPin, Clock, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 import { JOB_OPENINGS, SITE_CONFIG } from "@/data/content";
 
 export default function CareersPage() {
@@ -12,47 +12,30 @@ export default function CareersPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "en" ? "Home • Careers" : "Beranda • Karier"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "en" ? "Build Your Career With Us" : "Bangun Karier Bersama Kami"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "en"
-              ? "Explore open engineering, QHSE, and project roles directly on our site before leaving to external platforms."
-              : "Jelajahi posisi terbuka di bidang engineering, QHSE, dan proyek langsung di website kami sebelum berpindah ke platform eksternal."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/banners/banner-careers.webp"
+        imageAlt={lang === "id" ? "Karier di PT Catur Elang Perkasa" : "Careers at PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Karier" : "Home • Careers"}
+        title={lang === "id" ? "Bangun Karier Bersama Kami" : "Build Your Career With Us"}
+        subtitle={
+          lang === "id"
+            ? "Jelajahi posisi terbuka di bidang engineering, QHSE, dan proyek langsung di website kami sebelum berpindah ke platform eksternal."
+            : "Explore open engineering, QHSE, and project roles directly on our site before leaving to external platforms."
+        }
+      />
 
-      <AboutTabs />
-
-      {/* Dedicated Internal Job Board — FIXES FATAL ISSUE #7 */}
+      {/* Dedicated Internal Job Board */}
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl font-bold text-[#1b2d6b]">
-                {lang === "en" ? "Current Open Positions" : "Lowongan Kerja Tersedia"}
-              </h2>
-              <p className="text-sm text-gray-600 mt-1">
-                {lang === "en"
-                  ? "Representative openings for prototype demonstration."
-                  : "Contoh daftar posisi terbuka untuk kebutuhan prototipe."}
-              </p>
-            </div>
-            <a
-              href={SITE_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#294295] hover:underline"
-            >
-              <span>{lang === "en" ? "Official LinkedIn Page" : "Halaman LinkedIn Resmi"}</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-[#1b2d6b]">
+              {lang === "id" ? "Lowongan Kerja Tersedia" : "Current Open Positions"}
+            </h2>
+            <p className="text-sm text-gray-600 mt-1">
+              {lang === "id"
+                ? "Contoh daftar posisi terbuka untuk kebutuhan prototipe."
+                : "Representative openings for prototype demonstration."}
+            </p>
           </div>
 
           <div className="space-y-4">

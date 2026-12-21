@@ -7,6 +7,7 @@ import { PROJECTS } from "@/data/content";
 export default function OmServicePage() {
   return (
     <ServiceDetailLayout
+      heroImage="/images/banners/banner-om.webp"
       breadcrumb={{
         id: "Beranda • Layanan • Operasi & Pemeliharaan",
         en: "Home • Services • Operation & Maintenance",

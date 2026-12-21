@@ -3,7 +3,7 @@
 import React from "react";
 import { Users, ShieldCheck, CalendarCheck2 } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 import { LEADERSHIP, ORG_STRUCTURE } from "@/data/content";
 
 export default function TeamStructurePage() {
@@ -11,25 +11,17 @@ export default function TeamStructurePage() {
 
   return (
     <div>
-      {/* Header */}
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "en" ? "Home • About Us • Team Structure" : "Beranda • Tentang Kami • Struktur Tim"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "en" ? "Leadership & Team Structure" : "Struktur Pimpinan & Organisasi"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "en"
-              ? "Transparent governance backed by experienced directors and dedicated functional leads—rendered in accessible, mobile-friendly HTML."
-              : "Tata kelola transparan yang dipimpin direksi berpengalaman dan kepala fungsi khusus—ditampilkan dalam format HTML responsif ramah mobile."}
-          </p>
-        </div>
-      </section>
-
-      {/* Consistent Sub-Navigation Tabs across About Us */}
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner-team-structure.webp"
+        imageAlt={lang === "id" ? "Struktur Tim PT Catur Elang Perkasa" : "Team Structure PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Tentang Kami • Struktur Tim" : "Home • About Us • Team Structure"}
+        title={lang === "id" ? "Struktur Pimpinan & Organisasi" : "Leadership & Team Structure"}
+        subtitle={
+          lang === "id"
+            ? "Tata kelola transparan yang dipimpin direksi berpengalaman dan kepala fungsi khusus—ditampilkan dalam format HTML responsif ramah mobile."
+            : "Transparent governance backed by experienced directors and dedicated functional leads—rendered in accessible, mobile-friendly HTML."
+        }
+      />
 
       {/* 1. Board of Directors Cards (Names + Placeholder Portraits ready for official photos) */}
       <section className="py-14 bg-white">

@@ -4,27 +4,24 @@ import React from "react";
 import Link from "next/link";
 import { FolderCheck, Clock, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import PageHero from "@/components/PageHero";
 
 export default function ProjectsHubPage() {
   const { lang } = useLang();
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Proyek" : "Home • Projects"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Portofolio Proyek" : "Project Portfolio"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Rekam jejak proyek selesai dan proyek yang sedang berjalan di sektor migas, kelistrikan, serta industri di Indonesia."
-              : "Track record of completed and ongoing projects across oil & gas, power, and industrial sectors in Indonesia."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/banners/banner1.webp"
+        imageAlt={lang === "id" ? "Portofolio Proyek PT Catur Elang Perkasa" : "Project Portfolio PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Proyek" : "Home • Projects"}
+        title={lang === "id" ? "Portofolio Proyek" : "Project Portfolio"}
+        subtitle={
+          lang === "id"
+            ? "Rekam jejak proyek selesai dan proyek yang sedang berjalan di sektor migas, kelistrikan, serta industri di Indonesia."
+            : "Track record of completed and ongoing projects across oil & gas, power, and industrial sectors in Indonesia."
+        }
+      />
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link href="/projects/experiences" className="bg-white rounded-xl border border-gray-200 hover:border-[#294295] p-6 shadow-sm transition-all flex flex-col justify-between">

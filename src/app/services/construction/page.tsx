@@ -7,6 +7,7 @@ import { PROJECTS } from "@/data/content";
 export default function ConstructionServicePage() {
   return (
     <ServiceDetailLayout
+      heroImage="/images/banners/banner-construction.webp"
       breadcrumb={{
         id: "Beranda • Layanan • Konstruksi",
         en: "Home • Services • Construction",

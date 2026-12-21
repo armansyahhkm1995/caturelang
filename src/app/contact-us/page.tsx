@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Phone, Mail, MapPin, Clock, CheckCircle2, Send } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 import { SITE_CONFIG } from "@/data/content";
 
 export default function ContactUsPage() {
@@ -17,23 +17,17 @@ export default function ContactUsPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "en" ? "Home • Contact Us" : "Beranda • Kontak Kami"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "en" ? "Formal Tender & Project Inquiry" : "Permintaan Tender & Konsultasi Resmi"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "en"
-              ? "Use this formal channel for RFQ submissions, NDAs, and vendor pre-qualification. For quick questions, use our direct WhatsApp button."
-              : "Gunakan jalur resmi ini untuk pengajuan RFQ, NDA, dan prakualifikasi vendor. Untuk pertanyaan cepat, gunakan tombol WhatsApp langsung."}
-          </p>
-        </div>
-      </section>
-
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner-contact.webp"
+        imageAlt={lang === "id" ? "Kontak PT Catur Elang Perkasa" : "Contact PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Kontak Kami" : "Home • Contact Us"}
+        title={lang === "id" ? "Permintaan Tender & Konsultasi Resmi" : "Formal Tender & Project Inquiry"}
+        subtitle={
+          lang === "id"
+            ? "Gunakan jalur resmi ini untuk pengajuan RFQ, NDA, dan prakualifikasi vendor. Untuk pertanyaan cepat, gunakan tombol WhatsApp langsung."
+            : "Use this formal channel for RFQ submissions, NDAs, and vendor pre-qualification. For quick questions, use our direct WhatsApp button."
+        }
+      />
 
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">

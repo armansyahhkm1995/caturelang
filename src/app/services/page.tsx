@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { HardHat, Building2, Wrench, TrendingUp, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import PageHero from "@/components/PageHero";
 
 export default function ServicesHubPage() {
   const { lang } = useLang();
@@ -49,21 +50,17 @@ export default function ServicesHubPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Layanan" : "Home • Services"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Solusi & Layanan Kami" : "Our Services & Solutions"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Empat pilar layanan utama yang terintegrasi untuk mendukung siklus penuh aset energi dan industri Anda."
-              : "Four integrated service pillars supporting the full lifecycle of your energy and industrial assets."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/banners/banner1.webp"
+        imageAlt={lang === "id" ? "Layanan PT Catur Elang Perkasa" : "PT Catur Elang Perkasa Services"}
+        breadcrumb={lang === "id" ? "Beranda • Layanan" : "Home • Services"}
+        title={lang === "id" ? "Solusi & Layanan Kami" : "Our Services & Solutions"}
+        subtitle={
+          lang === "id"
+            ? "Empat pilar layanan utama yang terintegrasi untuk mendukung siklus penuh aset energi dan industri Anda."
+            : "Four integrated service pillars supporting the full lifecycle of your energy and industrial assets."
+        }
+      />
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {items.map((it) => {

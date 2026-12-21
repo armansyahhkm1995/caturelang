@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { ShieldAlert, Lock, CheckCircle2, Send } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 
 export default function WhistleblowingPage() {
   const { lang } = useLang();
@@ -11,24 +11,21 @@ export default function WhistleblowingPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id"
-              ? "Beranda • Tentang Kami • Whistleblowing System"
-              : "Home • About Us • Whistleblowing System"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            Whistleblowing System (WBS)
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Kanal pelaporan pelanggaran yang aman, objektif, dan rahasia sebagai wujud penerapan ISO 37001:2016 (Sistem Manajemen Anti-Penyuapan)."
-              : "A secure, objective, and confidential reporting channel upholding ISO 37001:2016 (Anti-Bribery Management System)."}
-          </p>
-        </div>
-      </section>
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner-wbs.webp"
+        imageAlt="Whistleblowing System PT Catur Elang Perkasa"
+        breadcrumb={
+          lang === "id"
+            ? "Beranda • Tentang Kami • Whistleblowing System"
+            : "Home • About Us • Whistleblowing System"
+        }
+        title="Whistleblowing System (WBS)"
+        subtitle={
+          lang === "id"
+            ? "Kanal pelaporan pelanggaran yang aman, objektif, dan rahasia sebagai wujud penerapan ISO 37001:2016 (Sistem Manajemen Anti-Penyuapan)."
+            : "A secure, objective, and confidential reporting channel upholding ISO 37001:2016 (Anti-Bribery Management System)."
+        }
+      />
 
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">

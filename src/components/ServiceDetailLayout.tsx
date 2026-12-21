@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import PageHero from "@/components/PageHero";
 import { BiText, ProjectCase } from "@/data/content";
 
 interface ServiceCapability {
@@ -13,6 +14,7 @@ interface ServiceCapability {
 }
 
 interface ServiceDetailLayoutProps {
+  heroImage: string;
   breadcrumb: BiText;
   title: BiText;
   subtitle: BiText;
@@ -24,6 +26,7 @@ interface ServiceDetailLayoutProps {
 }
 
 export default function ServiceDetailLayout({
+  heroImage,
   breadcrumb,
   title,
   subtitle,
@@ -37,20 +40,13 @@ export default function ServiceDetailLayout({
 
   return (
     <div>
-      {/* Hero */}
-      <section className="bg-[#1b2d6b] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {breadcrumb[lang]}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold max-w-3xl mb-4">
-            {title[lang]}
-          </h1>
-          <p className="text-white/85 max-w-2xl leading-relaxed">
-            {subtitle[lang]}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={heroImage}
+        imageAlt={title[lang]}
+        breadcrumb={breadcrumb[lang]}
+        title={title[lang]}
+        subtitle={subtitle[lang]}
+      />
 
       {/* Capabilities */}
       <section className="py-16 bg-white">

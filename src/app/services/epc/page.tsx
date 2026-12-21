@@ -7,6 +7,7 @@ import { PROJECTS } from "@/data/content";
 export default function EpcServicePage() {
   return (
     <ServiceDetailLayout
+      heroImage="/images/banners/banner-epc.webp"
       breadcrumb={{
         id: "Beranda • Layanan • EPC",
         en: "Home • Services • EPC",

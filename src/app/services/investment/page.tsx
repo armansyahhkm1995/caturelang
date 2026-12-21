@@ -7,6 +7,7 @@ import { PROJECTS } from "@/data/content";
 export default function InvestmentServicePage() {
   return (
     <ServiceDetailLayout
+      heroImage="/images/banners/banner-investment.webp"
       breadcrumb={{
         id: "Beranda • Layanan • Investasi",
         en: "Home • Services • Investment",

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, Users, HeartHandshake, ShieldAlert } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 
 export default function AboutUsPage() {
   const { lang } = useLang();
@@ -50,22 +50,17 @@ export default function AboutUsPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Tentang Kami" : "Home • About Us"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Tentang PT Catur Elang Perkasa" : "About PT Catur Elang Perkasa"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Lebih dari tiga dekade membangun kemitraan strategis dan menghadirkan solusi konstruksi, EPC, serta energi yang andal di seluruh Indonesia."
-              : "More than three decades building strategic partnerships and delivering reliable construction, EPC, and energy solutions across Indonesia."}
-          </p>
-        </div>
-      </section>
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner1.webp"
+        imageAlt={lang === "id" ? "Tentang PT Catur Elang Perkasa" : "About PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Tentang Kami" : "Home • About Us"}
+        title={lang === "id" ? "Tentang PT Catur Elang Perkasa" : "About PT Catur Elang Perkasa"}
+        subtitle={
+          lang === "id"
+            ? "Lebih dari tiga dekade membangun kemitraan strategis dan menghadirkan solusi konstruksi, EPC, serta energi yang andal di seluruh Indonesia."
+            : "More than three decades building strategic partnerships and delivering reliable construction, EPC, and energy solutions across Indonesia."
+        }
+      />
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {cards.map((c) => {

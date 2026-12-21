@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Download, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 import { CERTIFICATIONS, SITE_CONFIG } from "@/data/content";
 
 export default function DownloadCompanyProfilePage() {
@@ -20,23 +20,17 @@ export default function DownloadCompanyProfilePage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "en" ? "Home • Company Profile" : "Beranda • Profil Perusahaan"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "en" ? "Instant Company Profile & Credentials" : "Profil Perusahaan & Kredensial Instan"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "en"
-              ? "Fast pre-qualification access without a 5-field mandatory gate—built for busy procurement and engineering teams."
-              : "Akses prakualifikasi cepat tanpa hambatan form 5 kolom—dirancang untuk tim procurement dan engineering."}
-          </p>
-        </div>
-      </section>
-
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner-contact.webp"
+        imageAlt={lang === "id" ? "Profil Perusahaan PT Catur Elang Perkasa" : "Company Profile PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Profil Perusahaan" : "Home • Company Profile"}
+        title={lang === "id" ? "Profil Perusahaan & Kredensial Instan" : "Instant Company Profile & Credentials"}
+        subtitle={
+          lang === "id"
+            ? "Akses prakualifikasi cepat tanpa hambatan form 5 kolom—dirancang untuk tim procurement dan engineering."
+            : "Fast pre-qualification access without a 5-field mandatory gate—built for busy procurement and engineering teams."
+        }
+      />
 
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

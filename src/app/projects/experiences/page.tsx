@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import PageHero from "@/components/PageHero";
 import { PROJECTS } from "@/data/content";
 
 export default function ExperiencesPage() {
@@ -12,21 +13,17 @@ export default function ExperiencesPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Proyek • Pengalaman Proyek" : "Home • Projects • Experiences"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Pengalaman Proyek" : "Project Experiences"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Setiap proyek dilengkapi halaman studi kasus tersendiri untuk transparansi ruang lingkup, tantangan, solusi, dan hasil."
-              : "Every project links to its own dedicated case study outlining scope, challenge, solution, and outcomes."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/banners/banner-experiences.webp"
+        imageAlt={lang === "id" ? "Pengalaman Proyek PT Catur Elang Perkasa" : "Project Experiences PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Proyek • Pengalaman Proyek" : "Home • Projects • Experiences"}
+        title={lang === "id" ? "Pengalaman Proyek" : "Project Experiences"}
+        subtitle={
+          lang === "id"
+            ? "Setiap proyek dilengkapi halaman studi kasus tersendiri untuk transparansi ruang lingkup, tantangan, solusi, dan hasil."
+            : "Every project links to its own dedicated case study outlining scope, challenge, solution, and outcomes."
+        }
+      />
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {PROJECTS.map((project) => (

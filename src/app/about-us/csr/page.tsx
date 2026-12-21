@@ -3,7 +3,7 @@
 import React from "react";
 import { HeartHandshake, Leaf, GraduationCap, Users } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import AboutTabs from "@/components/AboutTabs";
+import PageHero from "@/components/PageHero";
 
 export default function CsrPage() {
   const { lang } = useLang();
@@ -37,22 +37,17 @@ export default function CsrPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Tentang Kami • CSR" : "Home • About Us • CSR"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Tanggung Jawab Sosial Perusahaan (CSR)" : "Corporate Social Responsibility (CSR)"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Pertumbuhan bisnis yang berkelanjutan selalu berjalan beriringan dengan kontribusi nyata bagi masyarakat dan kelestarian lingkungan."
-              : "Sustainable business growth goes hand in hand with meaningful contributions to communities and environmental stewardship."}
-          </p>
-        </div>
-      </section>
-      <AboutTabs />
+      <PageHero
+        image="/images/banners/banner-csr.webp"
+        imageAlt="CSR PT Catur Elang Perkasa"
+        breadcrumb={lang === "id" ? "Beranda • Tentang Kami • CSR" : "Home • About Us • CSR"}
+        title={lang === "id" ? "Tanggung Jawab Sosial Perusahaan (CSR)" : "Corporate Social Responsibility (CSR)"}
+        subtitle={
+          lang === "id"
+            ? "Pertumbuhan bisnis yang berkelanjutan selalu berjalan beriringan dengan kontribusi nyata bagi masyarakat dan kelestarian lingkungan."
+            : "Sustainable business growth goes hand in hand with meaningful contributions to communities and environmental stewardship."
+        }
+      />
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

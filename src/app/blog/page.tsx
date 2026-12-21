@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Calendar, Tag, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import PageHero from "@/components/PageHero";
 
 export default function BlogPage() {
   const { lang } = useLang();
@@ -53,21 +54,17 @@ export default function BlogPage() {
 
   return (
     <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Blog" : "Home • Blog"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Berita & Wawasan Industri" : "News & Industry Insights"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Artikel terkurasi seputar EPC, O&M, keselamatan kerja (HSE), dan kabar resmi perusahaan untuk menjaga otoritas topik."
-              : "Curated insights covering EPC, O&M, HSE safety, and official corporate updates to preserve topical authority."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/banners/banner-blog.webp"
+        imageAlt={lang === "id" ? "Blog PT Catur Elang Perkasa" : "Blog PT Catur Elang Perkasa"}
+        breadcrumb={lang === "id" ? "Beranda • Blog" : "Home • Blog"}
+        title={lang === "id" ? "Berita & Wawasan Industri" : "News & Industry Insights"}
+        subtitle={
+          lang === "id"
+            ? "Artikel terkurasi seputar EPC, O&M, keselamatan kerja (HSE), dan kabar resmi perusahaan untuk menjaga otoritas topik."
+            : "Curated insights covering EPC, O&M, HSE safety, and official corporate updates to preserve topical authority."
+        }
+      />
       <section className="py-14 bg-[#f8fafc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {posts.map((post) => (
