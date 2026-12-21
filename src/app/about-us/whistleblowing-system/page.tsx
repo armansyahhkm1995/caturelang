@@ -199,11 +199,22 @@ export default function WhistleblowingPage() {
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#294295] hover:bg-[#1b2d6b] text-white font-bold text-sm cursor-pointer"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#294295] hover:bg-[#1b2d6b] text-white font-bold text-sm cursor-pointer transition-colors"
                 >
                   <Send className="w-4 h-4" />
                   <span>{lang === "id" ? "Kirim" : "Submit"}</span>
                 </button>
+                <p className="text-center text-xs text-gray-600 pt-1">
+                  {lang === "id"
+                    ? "Atau Anda juga dapat mengirimkan laporan secara langsung melalui email ke "
+                    : "Or you can send your report directly via email to "}
+                  <a
+                    href="mailto:lapor@caturelang.co.id"
+                    className="font-bold text-[#294295] hover:underline"
+                  >
+                    lapor@caturelang.co.id
+                  </a>
+                </p>
               </form>
             )}
           </div>
