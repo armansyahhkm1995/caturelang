@@ -10,10 +10,10 @@ export default function AboutTabs() {
   const pathname = usePathname();
 
   const tabs = [
-    { href: "/about-us/team-structure", label: { en: "Team Structure", id: "Struktur Tim" } },
-    { href: "/download-company-profile", label: { en: "Company Profile", id: "Profil Perusahaan" } },
-    { href: "/careers", label: { en: "Careers", id: "Karier" } },
-    { href: "/contact-us", label: { en: "Contact Us", id: "Kontak" } },
+    { href: "/about-us/company-overview", label: { id: "Ikhtisar Perusahaan", en: "Company Overview" } },
+    { href: "/about-us/team-structure", label: { id: "Struktur Tim", en: "Team Structure" } },
+    { href: "/about-us/csr", label: { id: "CSR", en: "CSR" } },
+    { href: "/about-us/whistleblowing-system", label: { id: "Whistleblowing System", en: "Whistleblowing System" } },
   ];
 
   return (

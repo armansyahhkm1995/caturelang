@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     "Indonesian national EPC, general construction, operation & maintenance (O&M), and energy investment company serving oil & gas, power, and industrial leaders since 1994.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "PT Catur Elang Perkasa — EPC, Construction & O&M Solutions",
+    title: "PT Catur Elang Perkasa — Solusi EPC, Konstruksi & O&M",
     description:
-      "30+ years delivering ISO-certified EPC, civil & mechanical construction, and O&M services across Indonesia.",
+      "30+ tahun menghadirkan layanan EPC, konstruksi sipil & mekanikal, serta O&M tersertifikasi ISO di seluruh Indonesia.",
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
   },
 };
 
@@ -60,7 +60,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${openSans.variable}`}>
+    <html lang="id" className={`${montserrat.variable} ${openSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <script
           type="application/ld+json"

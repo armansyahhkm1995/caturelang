@@ -15,17 +15,19 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Brand Summary */}
         <div>
-          <Image
-            src="/images/logo-cep-white.webp"
-            alt="PT Catur Elang Perkasa"
-            width={150}
-            height={45}
-            className="h-10 w-auto mb-4"
-          />
+          <Link href="/" aria-label="PT Catur Elang Perkasa">
+            <Image
+              src="/images/logo-cep-white.webp"
+              alt="PT Catur Elang Perkasa"
+              width={150}
+              height={45}
+              className="h-10 w-auto mb-4"
+            />
+          </Link>
           <p className="text-sm text-white/75 leading-relaxed mb-5">
-            {lang === "en"
-              ? "National Engineering, Procurement, Construction (EPC), and Operation & Maintenance (O&M) partner serving energy and industrial clients since 1994."
-              : "Mitra nasional Engineering, Procurement, Construction (EPC), serta Operasi & Pemeliharaan (O&M) untuk sektor energi dan industri sejak 1994."}
+            {lang === "id"
+              ? "Mitra nasional Engineering, Procurement, Construction (EPC), serta Operasi & Pemeliharaan (O&M) untuk sektor energi dan industri sejak 1994."
+              : "National Engineering, Procurement, Construction (EPC), and Operation & Maintenance (O&M) partner serving energy and industrial clients since 1994."}
           </p>
           <div className="flex items-center gap-3">
             <a
@@ -61,28 +63,37 @@ export default function Footer() {
         {/* Company Links */}
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
-            {lang === "en" ? "Company" : "Perusahaan"}
+            {lang === "id" ? "Perusahaan" : "Company"}
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
             <li>
-              <Link href="/" className="hover:text-white hover:underline">
-                {lang === "en" ? "Home" : "Beranda"}
+              <Link href="/about-us/company-overview" className="hover:text-white hover:underline">
+                {lang === "id" ? "Ikhtisar Perusahaan" : "Company Overview"}
               </Link>
             </li>
             <li>
               <Link href="/about-us/team-structure" className="hover:text-white hover:underline">
-                {lang === "en" ? "Team Structure" : "Struktur Tim"}
+                {lang === "id" ? "Struktur Tim" : "Team Structure"}
+              </Link>
+            </li>
+            <li>
+              <Link href="/about-us/csr" className="hover:text-white hover:underline">
+                CSR
+              </Link>
+            </li>
+            <li>
+              <Link href="/about-us/whistleblowing-system" className="hover:text-white hover:underline">
+                Whistleblowing System
               </Link>
             </li>
             <li>
               <Link href="/careers" className="hover:text-white hover:underline">
-                {lang === "en" ? "Careers" : "Karier"}
+                {lang === "id" ? "Karier" : "Careers"}
               </Link>
             </li>
             <li>
-              <Link href="/download-company-profile" className="inline-flex items-center gap-1.5 hover:text-white hover:underline">
-                <Download className="w-3.5 h-3.5" />
-                {lang === "en" ? "Download Company Profile" : "Unduh Profil Perusahaan"}
+              <Link href="/blog" className="hover:text-white hover:underline">
+                Blog
               </Link>
             </li>
           </ul>
@@ -91,27 +102,37 @@ export default function Footer() {
         {/* Services & Projects */}
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
-            {lang === "en" ? "Solutions & Proof" : "Solusi & Portofolio"}
+            {lang === "id" ? "Layanan & Proyek" : "Services & Projects"}
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
             <li>
               <Link href="/services/epc" className="hover:text-white hover:underline">
-                {lang === "en" ? "EPC Services" : "Layanan EPC"}
+                EPC
               </Link>
             </li>
             <li>
-              <Link href="/projects/solar-power-plant-575kw-sun-energy" className="hover:text-white hover:underline">
-                {lang === "en" ? "Solar Power Plant 575 kW" : "PLTS Atap 575 kW"}
+              <Link href="/services/construction" className="hover:text-white hover:underline">
+                {lang === "id" ? "Konstruksi" : "Construction"}
               </Link>
             </li>
             <li>
-              <Link href="/projects/pln-gas-receiving-metering-station-senoro" className="hover:text-white hover:underline">
-                {lang === "en" ? "PLN Gas Metering Station" : "Stasiun Metering Gas PLN"}
+              <Link href="/services/operation-maintenance" className="hover:text-white hover:underline">
+                {lang === "id" ? "Operasi & Pemeliharaan" : "Operation & Maintenance"}
               </Link>
             </li>
             <li>
-              <Link href="/projects/tank-repair-services-heavy-oil-chevron-duri" className="hover:text-white hover:underline">
-                {lang === "en" ? "Heavy Oil Tank Repair" : "Perbaikan Tangki Minyak Berat"}
+              <Link href="/services/investment" className="hover:text-white hover:underline">
+                {lang === "id" ? "Investasi" : "Investment"}
+              </Link>
+            </li>
+            <li>
+              <Link href="/projects/experiences" className="hover:text-white hover:underline">
+                {lang === "id" ? "Pengalaman Proyek" : "Experiences"}
+              </Link>
+            </li>
+            <li>
+              <Link href="/projects/ongoing-projects" className="hover:text-white hover:underline">
+                {lang === "id" ? "Proyek Berjalan" : "Ongoing Projects"}
               </Link>
             </li>
           </ul>
@@ -120,7 +141,7 @@ export default function Footer() {
         {/* Direct Official Contact */}
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
-            {lang === "en" ? "Head Office" : "Kantor Pusat"}
+            {lang === "id" ? "Kantor Pusat" : "Head Office"}
           </h3>
           <ul className="space-y-3 text-sm text-white/80">
             <li className="flex items-start gap-2.5">
@@ -141,6 +162,15 @@ export default function Footer() {
                 {SITE_CONFIG.email}
               </a>
             </li>
+            <li className="pt-1">
+              <Link
+                href="/download-company-profile"
+                className="inline-flex items-center gap-1.5 text-blue-200 hover:text-white font-semibold hover:underline"
+              >
+                <Download className="w-3.5 h-3.5" />
+                {lang === "id" ? "Unduh Profil Perusahaan" : "Download Company Profile"}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
@@ -149,13 +179,17 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/60">
           <p>
             © 2026 {SITE_CONFIG.companyName}.{" "}
-            {lang === "en" ? "All rights reserved." : "Hak cipta dilindungi."}
+            {lang === "id" ? "Hak cipta dilindungi." : "All rights reserved."}
           </p>
-          <p>
-            {lang === "en"
-              ? "CRO & UX Optimization Prototype"
-              : "Prototipe Optimasi CRO & UX"}
-          </p>
+          <div className="flex items-center gap-4">
+            <Link href="/terms-of-service" className="hover:text-white hover:underline">
+              {lang === "id" ? "Ketentuan Layanan" : "Terms of Service"}
+            </Link>
+            <span>•</span>
+            <span>
+              {lang === "id" ? "Prototipe Optimasi CRO & UX" : "CRO & UX Optimization Prototype"}
+            </span>
+          </div>
         </div>
       </div>
     </footer>
