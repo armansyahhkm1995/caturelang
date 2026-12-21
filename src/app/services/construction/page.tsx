@@ -1,52 +1,60 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
-import { useLang } from "@/lib/i18n";
+import ServiceDetailLayout from "@/components/ServiceDetailLayout";
+import { PROJECTS } from "@/data/content";
 
 export default function ConstructionServicePage() {
-  const { lang } = useLang();
-  const scopes = [
-    { id: "Konstruksi sipil, pondasi industri, dan jembatan", en: "Civil works, industrial foundations, and bridges" },
-    { id: "Struktur baja, gedung operasional, dan workshop", en: "Steel structures, operations buildings, and workshops" },
-    { id: "Pekerjaan mekanikal, perpipaan, dan elektrikal", en: "Mechanical, piping, and electrical installation" },
-    { id: "Pengawasan mutu ISO 9001 & K3 ISO 45001", en: "ISO 9001 quality & ISO 45001 HSE supervision" },
-  ];
-
   return (
-    <div>
-      <section className="bg-[#1b2d6b] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            {lang === "id" ? "Beranda • Layanan • Konstruksi" : "Home • Services • Construction"}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">
-            {lang === "id" ? "Konstruksi Umum & Industri" : "General & Industrial Construction"}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-sm sm:text-base">
-            {lang === "id"
-              ? "Eksekusi konstruksi sipil, mekanikal, dan elektrikal dengan standar keamanan dan kualitas tinggi di berbagai sektor industri."
-              : "Civil, mechanical, and electrical construction execution delivered to rigorous safety and quality benchmarks."}
-          </p>
-        </div>
-      </section>
-      <section className="py-14 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {scopes.map((s) => (
-              <div key={s.en} className="p-5 rounded-xl border border-gray-200 bg-[#f8fafc] flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#294295] shrink-0 mt-0.5" />
-                <p className="text-sm font-medium text-gray-800">{s[lang]}</p>
-              </div>
-            ))}
-          </div>
-          <Link href="/contact-us" className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#c81e2b] hover:bg-[#a81823] text-white font-bold text-sm">
-            <span>{lang === "id" ? "Diskusikan Proyek Konstruksi" : "Discuss Your Construction Project"}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
-    </div>
+    <ServiceDetailLayout
+      breadcrumb={{
+        id: "Beranda • Layanan • Konstruksi",
+        en: "Home • Services • Construction",
+      }}
+      title={{
+        id: "Konstruksi Umum & Industri",
+        en: "General & Industrial Construction",
+      }}
+      subtitle={{
+        id: "Eksekusi konstruksi sipil, struktur baja, mekanikal, dan elektrikal terintegrasi dengan standar mutu ISO 9001 dan disiplin keselamatan kerja ISO 45001 di seluruh Indonesia.",
+        en: "Integrated civil, structural steel, mechanical, and electrical construction executed under ISO 9001 quality and ISO 45001 safety benchmarks nationwide.",
+      }}
+      capabilitiesTitle={{
+        id: "Kapabilitas Utama Konstruksi",
+        en: "Core Construction Capabilities",
+      }}
+      capabilities={[
+        {
+          title: { id: "Konstruksi Sipil & Infrastruktur", en: "Civil & Infrastructure Works" },
+          desc: {
+            id: "Pondasi fasilitas industri, jembatan, akses jalan proyek, serta renovasi dan pembangunan gedung operasional.",
+            en: "Industrial facility foundations, bridges, project access roads, and operational building construction and renovation.",
+          },
+        },
+        {
+          title: { id: "Struktur Baja & Mekanikal", en: "Steel Structure & Mechanical" },
+          desc: {
+            id: "Fabrikasi dan ereksi struktur baja, pemasangan peralatan mekanikal pabrik, serta sistem perpipaan industri.",
+            en: "Steel structure fabrication and erection, industrial plant mechanical installation, and piping systems.",
+          },
+        },
+        {
+          title: { id: "Pengawasan Mutu & K3 Lapangan", en: "Quality & Site HSE Supervision" },
+          desc: {
+            id: "Kontrol jadwal ketat, inspeksi QA/QC berlapis, serta kepatuhan penuh terhadap SMK3 dan regulasi konstruksi nasional.",
+            en: "Disciplined schedule controls, multi-layer QA/QC inspection, and full compliance with SMK3 and national construction codes.",
+          },
+        },
+      ]}
+      projectsTitle={{
+        id: "Pengalaman Proyek Konstruksi Terkait",
+        en: "Relevant Construction Project Experience",
+      }}
+      projectsSubtitle={{
+        id: "Klik kartu proyek di bawah ini untuk melihat detail tantangan, solusi, deliverable, dan hasil masing-masing proyek.",
+        en: "Click any project card below to inspect its dedicated challenge, solution, deliverables, and outcomes.",
+      }}
+      projects={PROJECTS}
+    />
   );
 }
