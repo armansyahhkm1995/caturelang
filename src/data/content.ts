@@ -273,7 +273,18 @@ export const ORG_STRUCTURE = {
   },
 };
 
-export const JOB_OPENINGS = [
+export interface JobOpening {
+  id: string;
+  title: BiText;
+  department: BiText;
+  location: string;
+  type: BiText;
+  summary: BiText;
+  responsibilities: { id: string[]; en: string[] };
+  requirements: { id: string[]; en: string[] };
+}
+
+export const JOB_OPENINGS: JobOpening[] = [
   {
     id: "epc-project-engineer",
     title: { en: "EPC Project Engineer", id: "Project Engineer EPC" },
@@ -283,6 +294,34 @@ export const JOB_OPENINGS = [
     summary: {
       en: "Coordinate multidisciplinary engineering deliverables, schedules, and technical compliance across industrial and energy EPC projects.",
       id: "Mengkoordinasikan deliverable engineering lintas disiplin, jadwal proyek, dan kepatuhan teknis pada proyek EPC industri dan energi.",
+    },
+    responsibilities: {
+      id: [
+        "Menyusun dan memantau jadwal deliverable engineering lintas disiplin (sipil, mekanikal, perpipaan, elektrikal).",
+        "Berkoordinasi dengan tim pengadaan, konstruksi, dan perwakilan klien untuk memastikan kesesuaian spesifikasi teknis.",
+        "Mengelola revisi gambar kerja, RFI (Request for Information), serta laporan progres berkala.",
+        "Memastikan seluruh pekerjaan mematuhi standar mutu ISO 9001 dan prosedur keselamatan kerja (HSE).",
+      ],
+      en: [
+        "Prepare and track multidisciplinary engineering deliverables across civil, mechanical, piping, and electrical scopes.",
+        "Coordinate with procurement, construction, and client representatives to ensure technical compliance.",
+        "Manage drawing revisions, RFIs (Requests for Information), and periodic progress reports.",
+        "Ensure all execution complies with ISO 9001 quality standards and HSE safety procedures.",
+      ],
+    },
+    requirements: {
+      id: [
+        "Pendidikan minimal S1 Teknik (Mesin, Sipil, Elektro, atau Industri).",
+        "Pengalaman minimal 3 tahun di proyek EPC, migas, pembangkit, atau konstruksi industri.",
+        "Memahami standar proyek EPC, pembacaan gambar teknis (P&ID/ISO/layout), dan manajemen jadwal.",
+        "Bersedia ditempatkan di Jakarta atau lokasi proyek di seluruh Indonesia.",
+      ],
+      en: [
+        "Bachelor's degree in Engineering (Mechanical, Civil, Electrical, or Industrial).",
+        "Minimum 3 years of experience in EPC, oil & gas, power, or industrial construction projects.",
+        "Familiar with EPC standards, technical drawings (P&ID/ISO/layout), and schedule controls.",
+        "Willing to be based in Jakarta or assigned to project sites across Indonesia.",
+      ],
     },
   },
   {
@@ -295,6 +334,34 @@ export const JOB_OPENINGS = [
       en: "Drive zero-incident culture through JSA, safety patrols, ISO 45001/14001 audits, and emergency preparedness at project locations.",
       id: "Mendorong budaya zero-incident melalui JSA, inspeksi keselamatan, audit ISO 45001/14001, dan kesiapsiagaan darurat di lokasi proyek.",
     },
+    responsibilities: {
+      id: [
+        "Melaksanakan inspeksi lapangan (safety patrol), safety induction, dan briefing Job Safety Analysis (JSA) harian.",
+        "Memantau kepatuhan sistem manajemen mutu, lingkungan, dan K3 (ISO 9001, 14001, 45001 & SMK3).",
+        "Menyusun laporan kinerja HSE, investigasi near-miss, serta tindak lanjut tindakan korektif.",
+        "Menyiapkan kesiapsiagaan tanggap darurat dan pelatihan dasar K3 bagi pekerja lapangan.",
+      ],
+      en: [
+        "Conduct daily safety patrols, safety inductions, and Job Safety Analysis (JSA) briefings.",
+        "Monitor compliance with ISO 9001, 14001, 45001, and national SMK3 frameworks.",
+        "Compile HSE performance reports, near-miss investigations, and corrective action tracking.",
+        "Maintain emergency response readiness and basic safety training for site personnel.",
+      ],
+    },
+    requirements: {
+      id: [
+        "Pendidikan minimal D3/S1 K3, Teknik Lingkungan, atau jurusan terkait.",
+        "Memiliki sertifikasi AK3U Kemnaker RI yang masih aktif.",
+        "Pengalaman minimal 2 tahun di proyek konstruksi, EPC, atau minyak & gas.",
+        "Teliti, komunikatif, dan tegas dalam penerapan aturan keselamatan kerja.",
+      ],
+      en: [
+        "Diploma or Bachelor's degree in Occupational Health & Safety, Environmental Engineering, or related field.",
+        "Active AK3U certification from the Indonesian Ministry of Manpower.",
+        "Minimum 2 years of experience in construction, EPC, or oil & gas projects.",
+        "Detail-oriented, strong communicator, and firm on safety rule enforcement.",
+      ],
+    },
   },
   {
     id: "procurement-specialist",
@@ -305,6 +372,34 @@ export const JOB_OPENINGS = [
     summary: {
       en: "Manage vendor qualification, RFQ evaluations, negotiation, and timely material mobilization for EPC and O&M contracts.",
       id: "Mengelola kualifikasi vendor, evaluasi RFQ, negosiasi, dan mobilisasi material tepat waktu untuk kontrak EPC dan O&M.",
+    },
+    responsibilities: {
+      id: [
+        "Menjalankan proses sourcing, permintaan penawaran (RFQ), evaluasi harga, dan negosiasi vendor.",
+        "Melakukan prakualifikasi serta pemantauan kinerja pemasok material dan subkontraktor.",
+        "Memastikan pengiriman material proyek tepat waktu sesuai jadwal konstruksi dan anggaran.",
+        "Menjaga kepatuhan dokumentasi pengadaan selaras dengan kebijakan ISO 37001 (Anti-Penyuapan).",
+      ],
+      en: [
+        "Execute sourcing, RFQ issuance, bid evaluation, and commercial vendor negotiations.",
+        "Conduct pre-qualification and performance monitoring of material suppliers and subcontractors.",
+        "Ensure on-time material delivery aligned with project schedules and budgets.",
+        "Maintain compliant procurement documentation aligned with ISO 37001 anti-bribery standards.",
+      ],
+    },
+    requirements: {
+      id: [
+        "Pendidikan minimal S1 Teknik Industri, Manajemen, atau bidang terkait.",
+        "Pengalaman minimal 2–3 tahun di bidang pengadaan proyek konstruksi/EPC/migas.",
+        "Menguasai negosiasi komersial, penyusunan PO/kontrak, dan Microsoft Excel.",
+        "Berintegritas tinggi dan mampu bekerja di bawah tenggat waktu proyek.",
+      ],
+      en: [
+        "Bachelor's degree in Industrial Engineering, Management, or related discipline.",
+        "Minimum 2–3 years of procurement experience in construction, EPC, or oil & gas.",
+        "Strong commercial negotiation skills, PO/contract preparation, and Microsoft Excel proficiency.",
+        "High integrity and able to deliver under tight project deadlines.",
+      ],
     },
   },
 ];

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Download, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Download, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import PageHero from "@/components/PageHero";
 import { CERTIFICATIONS, SITE_CONFIG } from "@/data/content";
@@ -51,25 +51,12 @@ export default function DownloadCompanyProfilePage() {
                 </p>
               </div>
               <div className="flex flex-col gap-2.5 shrink-0">
-                <a
-                  href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                    lang === "en"
-                      ? "Hello PT Catur Elang Perkasa team, please share the latest Company Profile PDF for vendor pre-qualification."
-                      : "Halo tim PT Catur Elang Perkasa, mohon kirimkan PDF Company Profile terbaru untuk prakualifikasi vendor."
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact-us?topic=company-profile"
                   className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#294295] hover:bg-[#1b2d6b] text-white font-bold text-sm transition-colors"
                 >
                   <Download className="w-4 h-4" />
-                  <span>{lang === "en" ? "Request PDF via WhatsApp" : "Minta PDF via WhatsApp"}</span>
-                </a>
-                <Link
-                  href="/contact-us"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-gray-300 text-gray-700 hover:border-[#294295] hover:text-[#294295] font-semibold text-sm transition-colors"
-                >
-                  <span>{lang === "en" ? "Request Custom Tender Pack" : "Minta Dokumen Tender"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{lang === "id" ? "Minta PDF Profil Perusahaan" : "Request Company Profile PDF"}</span>
                 </Link>
               </div>
             </div>

@@ -31,24 +31,22 @@ export default function CareersPage() {
             <h2 className="text-2xl font-bold text-[#1b2d6b]">
               {lang === "id" ? "Lowongan Kerja Tersedia" : "Current Open Positions"}
             </h2>
-            <p className="text-sm text-gray-600 mt-1">
-              {lang === "id"
-                ? "Contoh daftar posisi terbuka untuk kebutuhan prototipe."
-                : "Representative openings for prototype demonstration."}
-            </p>
           </div>
 
           <div className="space-y-4">
             {JOB_OPENINGS.map((job) => (
-              <div
+              <Link
                 key={job.id}
-                className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-[#294295] transition-colors shadow-sm"
+                href={`/careers/${job.id}`}
+                className="group bg-white rounded-xl border border-gray-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-[#294295] hover:shadow-md transition-all shadow-sm"
               >
                 <div className="space-y-2">
                   <span className="inline-block text-[11px] font-bold uppercase tracking-wide text-[#294295] bg-[#eef2ff] px-2.5 py-1 rounded">
                     {job.department[lang]}
                   </span>
-                  <h3 className="text-lg font-bold text-[#1b2d6b]">{job.title[lang]}</h3>
+                  <h3 className="text-lg font-bold text-[#1b2d6b] group-hover:text-[#294295]">
+                    {job.title[lang]}
+                  </h3>
                   <p className="text-sm text-gray-600 max-w-2xl">{job.summary[lang]}</p>
                   <div className="flex flex-wrap gap-4 text-xs text-gray-500 pt-1">
                     <span className="inline-flex items-center gap-1">
@@ -61,27 +59,23 @@ export default function CareersPage() {
                     </span>
                   </div>
                 </div>
-                <Link
-                  href="/contact-us"
-                  className="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#294295] hover:bg-[#1b2d6b] text-white text-sm font-semibold transition-colors"
-                >
+                <span className="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#294295] group-hover:bg-[#1b2d6b] text-white text-sm font-semibold transition-colors">
                   <Briefcase className="w-4 h-4" />
-                  <span>{lang === "en" ? "Apply / Inquire" : "Lamar / Tanya"}</span>
-                </Link>
-              </div>
+                  <span>{lang === "id" ? "Lamar Sekarang" : "Apply Now"}</span>
+                </span>
+              </Link>
             ))}
           </div>
 
-          {/* Secondary External Fallback */}
           <div className="mt-10 p-6 rounded-xl bg-white border border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-base font-bold text-[#1b2d6b]">
-                {lang === "en" ? "Want to check updates on LinkedIn?" : "Ingin memantau pembaruan di LinkedIn?"}
+                {lang === "id" ? "Ingin memantau pembaruan di LinkedIn?" : "Want to check updates on LinkedIn?"}
               </h3>
               <p className="text-sm text-gray-600">
-                {lang === "en"
-                  ? "Follow our single verified corporate LinkedIn profile for future recruitment notices."
-                  : "Ikuti satu profil LinkedIn resmi perusahaan kami untuk informasi rekrutmen terbaru."}
+                {lang === "id"
+                  ? "Ikuti satu profil LinkedIn resmi perusahaan kami untuk informasi rekrutmen terbaru."
+                  : "Follow our single verified corporate LinkedIn profile for future recruitment notices."}
               </p>
             </div>
             <a
@@ -90,7 +84,7 @@ export default function CareersPage() {
               rel="noopener noreferrer"
               className="shrink-0 min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#294295] text-[#294295] hover:bg-[#eef2ff] text-sm font-bold transition-colors"
             >
-              <span>{lang === "en" ? "Visit LinkedIn" : "Kunjungi LinkedIn"}</span>
+              <span>{lang === "id" ? "Kunjungi LinkedIn" : "Visit LinkedIn"}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

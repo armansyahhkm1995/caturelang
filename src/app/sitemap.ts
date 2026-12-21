@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PROJECTS } from "@/data/content";
+import { PROJECTS, JOB_OPENINGS } from "@/data/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://caturelang.com";
@@ -37,5 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const careerRoutes = JOB_OPENINGS.map((j) => ({
+    url: `${baseUrl}/careers/${j.id}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...careerRoutes];
 }
